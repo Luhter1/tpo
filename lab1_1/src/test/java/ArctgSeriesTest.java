@@ -1,4 +1,6 @@
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.tpo.arctg.ArctgSeries;
@@ -29,69 +31,13 @@ class ArctgSeriesTest {
         assertEquals(expected, result, DOUBLE_EPSILON);
     }
 
-    // Тесты значений внутри интервала
-
-    @Test
-    void testArctgZeroPointFive() {
-        double result = ArctgSeries.arctg(0.5);
-        double expected = Math.atan(0.5);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
-    @Test
-    void testArctgZeroPointTwoFive() {
-        double result = ArctgSeries.arctg(0.25);
-        double expected = Math.atan(0.25);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
-    @Test
-    void testArctgZeroPointSevenFive() {
-        double result = ArctgSeries.arctg(0.75);
-        double expected = Math.atan(0.75);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
-    @Test
-    void testArctgMinusZeroPointFive() {
-        double result = ArctgSeries.arctg(-0.5);
-        double expected = Math.atan(-0.5);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
-    @Test
-    void testArctgZeroPointOne() {
-        double result = ArctgSeries.arctg(0.1);
-        double expected = Math.atan(0.1);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
-    @Test
-    void testArctgZeroPointZeroOne() {
-        double result = ArctgSeries.arctg(0.01);
-        double expected = Math.atan(0.01);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
-    @Test
-    void testArctgZeroPointNineNine() {
-        double result = ArctgSeries.arctg(0.99);
-        double expected = Math.atan(0.99);
-        assertEquals(expected, result, DOUBLE_EPSILON);
-    }
-
     // Сравнение с Math.atan()
 
-    @Test
-    void testComparisonWithMathAtan() {
-        double[] xValues = {0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
-                           -0.1, -0.2, -0.3, -0.4, -0.5, -0.6, -0.7, -0.8, -0.9, -1.0};
-
-        for (double x : xValues) {
-            double result = ArctgSeries.arctg(x);
-            double expected = Math.atan(x);
-            assertEquals(expected, result, DOUBLE_EPSILON);
-        }
+    @ParameterizedTest(name = "atan({0})")
+    @CsvFileSource(resources = "/table_values.csv", numLinesToSkip = 1)
+    void testComparisonWithMathAtan(double x) {
+        double expected = Math.atan(x);
+        assertEquals(expected, ArctgSeries.arctg(x), DOUBLE_EPSILON);
     }
 
     // Тесты обработки значений вне области определения
