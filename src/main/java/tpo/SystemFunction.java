@@ -1,7 +1,5 @@
 package src.main.java.tpo;
 
-import java.util.function.BiFunction;
-
 import src.main.java.tpo.log.Ln;
 import src.main.java.tpo.log.LogN;
 import src.main.java.tpo.trig.Cos;

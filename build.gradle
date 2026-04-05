@@ -1,4 +1,7 @@
 apply plugin: 'java'
+apply plugin: 'application'
+
+mainClassName = 'src.main.java.tpo.Main'
 
 group = 'edu.lab'
 version = '1.0-SNAPSHOT'
