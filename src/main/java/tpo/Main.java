@@ -1,4 +1,15 @@
-package tpo;
+package src.main.java.tpo;
+
+import src.main.java.tpo.log.Ln;
+import src.main.java.tpo.log.Log10;
+import src.main.java.tpo.log.Log2;
+import src.main.java.tpo.log.Log3;
+import src.main.java.tpo.trig.Cos;
+import src.main.java.tpo.trig.Cot;
+import src.main.java.tpo.trig.Csc;
+import src.main.java.tpo.trig.Sec;
+import src.main.java.tpo.trig.Sin;
+import src.main.java.tpo.trig.Tan;
 
 public class Main {
     public static void main(String[] args) {

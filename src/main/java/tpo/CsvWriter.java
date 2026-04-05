@@ -1,4 +1,4 @@
-package tpo;
+package src.main.java.tpo;
 
 import java.io.PrintWriter;
 import java.io.FileWriter;
