@@ -3,9 +3,7 @@ package src.main.java.tpo;
 import java.util.function.BiFunction;
 
 import src.main.java.tpo.log.Ln;
-import src.main.java.tpo.log.Log10;
-import src.main.java.tpo.log.Log2;
-import src.main.java.tpo.log.Log3;
+import src.main.java.tpo.log.LogN;
 import src.main.java.tpo.trig.Cos;
 import src.main.java.tpo.trig.Cot;
 import src.main.java.tpo.trig.Csc;
@@ -21,12 +19,12 @@ public class SystemFunction {
     private final Sec sec;
     private final Csc csc;
     private final Ln ln;
-    private final Log2 log2;
-    private final Log3 log3;
-    private final Log10 log10;
+    private final LogN log2;
+    private final LogN log3;
+    private final LogN log10;
 
     public SystemFunction(Sin sin, Cos cos, Tan tan, Cot cot, Sec sec, Csc csc,
-                          Ln ln, Log2 log2, Log3 log3, Log10 log10) {
+                          Ln ln, LogN log2, LogN log3, LogN log10) {
         this.sin = sin;
         this.cos = cos;
         this.tan = tan;
