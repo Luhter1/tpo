@@ -17,17 +17,17 @@ public class HomepageTest extends BaseTest {
         assertTrue(driver.getTitle().toLowerCase().contains("tumblr"),
                 "Page title should contain 'Tumblr'");
 
-        // Sign up button should be present
-        waitForElementVisible(By.xpath("//a[contains(text(), 'Sign up') or contains(@href, 'register')]"));
+        // Sign up button should be present (it's a <button> with aria-label)
+        waitForElementVisible(By.xpath("//button[contains(@aria-label, 'Sign up')]"));
         assertTrue(driver.findElement(By.xpath(
-                "//a[contains(text(), 'Sign up') or contains(@href, 'register')]")).isDisplayed(),
-                "Sign up link should be visible");
+                "//button[contains(@aria-label, 'Sign up')]")).isDisplayed(),
+                "Sign up button should be visible");
 
         // Log in button should be present
-        waitForElementVisible(By.xpath("//a[contains(text(), 'Log in') or contains(@href, 'login')]"));
+        waitForElementVisible(By.xpath("//button[contains(@aria-label, 'Log in')]"));
         assertTrue(driver.findElement(By.xpath(
-                "//a[contains(text(), 'Log in') or contains(@href, 'login')]")).isDisplayed(),
-                "Log in link should be visible");
+                "//button[contains(@aria-label, 'Log in')]")).isDisplayed(),
+                "Log in button should be visible");
     }
 
     @Test

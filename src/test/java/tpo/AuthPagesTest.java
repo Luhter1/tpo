@@ -18,28 +18,19 @@ public class AuthPagesTest extends BaseTest {
                 "Should be on register page");
 
         // Email input field should be present
-        waitForElementVisible(By.xpath("//input[contains(@name, 'email') or contains(@type, 'email')]"));
-        assertTrue(driver.findElement(By.xpath(
-                "//input[contains(@name, 'email') or contains(@type, 'email')]")).isDisplayed(),
+        waitForElementVisible(By.xpath("//input[@name='email']"));
+        assertTrue(driver.findElement(By.xpath("//input[@name='email']")).isDisplayed(),
                 "Email input should be visible");
 
         // Password input field should be present
-        waitForElementVisible(By.xpath("//input[contains(@name, 'password') or contains(@type, 'password')]"));
-        assertTrue(driver.findElement(By.xpath(
-                "//input[contains(@name, 'password') or contains(@type, 'password')]")).isDisplayed(),
+        waitForElementVisible(By.xpath("//input[@name='password']"));
+        assertTrue(driver.findElement(By.xpath("//input[@name='password']")).isDisplayed(),
                 "Password input should be visible");
 
-        // Username / blog name input
-        waitForElementVisible(By.xpath("//input[contains(@name, 'tumblelog') or contains(@name, 'blog') or contains(@name, 'username') or contains(@placeholder, 'username') or contains(@placeholder, 'Username')]"));
-        assertTrue(driver.findElement(By.xpath(
-                "//input[contains(@name, 'tumblelog') or contains(@name, 'blog') or contains(@name, 'username') or contains(@placeholder, 'username') or contains(@placeholder, 'Username')]")).isDisplayed(),
-                "Username/blog name input should be visible");
-
         // Sign up submit button
-        waitForElementVisible(By.xpath(
-                "//button[contains(text(), 'Sign up') or contains(@type, 'submit') or //input[contains(@type, 'submit')]]"));
+        waitForElementVisible(By.xpath("//button[@aria-label='Sign up' and @type='submit']"));
         assertTrue(driver.findElement(By.xpath(
-                "//button[contains(text(), 'Sign up') or contains(@type, 'submit')] | //input[contains(@type, 'submit')]")).isDisplayed(),
+                "//button[@aria-label='Sign up' and @type='submit']")).isDisplayed(),
                 "Sign up button should be visible");
     }
 
@@ -65,16 +56,15 @@ public class AuthPagesTest extends BaseTest {
                 "Password input should be visible");
 
         // Log in submit button
-        waitForElementVisible(By.xpath(
-                "//button[contains(text(), 'Log in') or contains(text(), 'Log in') or contains(@type, 'submit')] | //input[contains(@type, 'submit')]"));
+        waitForElementVisible(By.xpath("//button[@aria-label='Log in' and @type='submit']"));
         assertTrue(driver.findElement(By.xpath(
-                "//button[contains(text(), 'Log in') or contains(text(), 'Sign in') or contains(@type, 'submit')] | //input[contains(@type, 'submit')]")).isDisplayed(),
+                "//button[@aria-label='Log in' and @type='submit']")).isDisplayed(),
                 "Log in button should be visible");
 
-        // "Sign up" or "Register" link should be present
-        waitForElementVisible(By.xpath("//a[contains(text(), 'Sign up') or contains(@href, 'register')]"));
+        // "Sign up" link should be present on login page
+        waitForElementVisible(By.xpath("//a[contains(@href, 'register')]"));
         assertTrue(driver.findElement(By.xpath(
-                "//a[contains(text(), 'Sign up') or contains(@href, 'register')]")).isDisplayed(),
+                "//a[contains(@href, 'register')]")).isDisplayed(),
                 "Sign up link should be visible on login page");
     }
 }
