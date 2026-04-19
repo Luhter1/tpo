@@ -23,39 +23,18 @@ public class BaseTest {
 
     @BeforeEach
     public void setUp() {
-        String browser = System.getProperty("browser", "chrome").toLowerCase();
+        WebDriverManager.chromedriver().setup();
+        ChromeOptions chromeOptions = new ChromeOptions();
+        chromeOptions.addArguments("--remote-allow-origins=*");
+        chromeOptions.addArguments("--headless=new");
+        chromeOptions.addArguments("--no-sandbox");
+        chromeOptions.addArguments("--disable-dev-shm-usage");
+        chromeOptions.addArguments("--disable-gpu");
+        chromeOptions.addArguments("--window-size=1920,1080");
 
-        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "true"));
+        chromeOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
+        driver = new ChromeDriver(chromeOptions);
 
-        switch (browser) {
-            case "firefox":
-                WebDriverManager.firefoxdriver().setup();
-                FirefoxOptions firefoxOptions = new FirefoxOptions();
-                if (headless) {
-                    firefoxOptions.addArguments("-headless");
-                }
-                firefoxOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
-                driver = new FirefoxDriver(firefoxOptions);
-                break;
-            default:
-                WebDriverManager.chromedriver().setup();
-                ChromeOptions chromeOptions = new ChromeOptions();
-                chromeOptions.addArguments("--remote-allow-origins=*");
-                if (headless) {
-                    chromeOptions.addArguments("--headless=new");
-                    chromeOptions.addArguments("--no-sandbox");
-                    chromeOptions.addArguments("--disable-dev-shm-usage");
-                    chromeOptions.addArguments("--disable-gpu");
-                    chromeOptions.addArguments("--window-size=1920,1080");
-                }
-                chromeOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
-                driver = new ChromeDriver(chromeOptions);
-                break;
-        }
-
-        if (!headless) {
-            driver.manage().window().maximize();
-        }
         wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
