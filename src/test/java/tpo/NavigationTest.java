@@ -9,9 +9,9 @@ import static org.junit.jupiter.api.Assertions.*;
 public class NavigationTest extends BaseTest {
 
     @Test
-    @DisplayName("UC10: Footer links are present and correct")
+    @DisplayName("UC6: Footer links are present and correct")
     public void footerLinksPresent() {
-        driver.get(BASE_URL + "/explore/trending");
+        driver.get(BASE_URL + "/");
 
         // Footer should be present
         waitForElementVisible(By.xpath("//footer"));

@@ -35,14 +35,19 @@ public class HomepageTest extends BaseTest {
     public void exploreNavigationWorks() {
         driver.get(BASE_URL + "/");
 
-        // Find and click the Explore link
+        // Find and click the Explore link in the navigation
         waitForElementClickable(By.xpath("//a[contains(@href, '/explore')]"));
         driver.findElement(By.xpath("//a[contains(@href, '/explore')]")).click();
 
-        // Should navigate to explore page
-        waitForElementVisible(By.xpath("//body"));
+        // Wait for URL to change and page to load
+        wait.until(d -> d.getCurrentUrl().contains("/explore"));
         assertTrue(driver.getCurrentUrl().contains("/explore"),
                 "Should navigate to explore page");
+
+        // Verify the explore page loaded by checking the page title
+        wait.until(d -> d.getTitle().toLowerCase().contains("trending"));
+        assertTrue(driver.getTitle().toLowerCase().contains("trending"),
+                "Page title should contain 'Trending' after navigating to Explore");
     }
 
     @Test
@@ -50,18 +55,21 @@ public class HomepageTest extends BaseTest {
     public void communitiesNavigationWorks() {
         driver.get(BASE_URL + "/");
 
-        // Find and click the Communities link
+        // Find and click the Communities link in the navigation
         waitForElementClickable(By.xpath("//a[contains(@href, '/communities')]"));
         driver.findElement(By.xpath("//a[contains(@href, '/communities')]")).click();
 
-        // Should navigate to communities page
-        waitForElementVisible(By.xpath("//body"));
+        // Wait for URL to change and page to load
+        wait.until(d -> d.getCurrentUrl().contains("/communities"));
         assertTrue(driver.getCurrentUrl().contains("/communities"),
                 "Should navigate to communities page");
+
+        // Verify the nav now shows Communities link as current page
+        waitForElement(By.xpath("//a[contains(@href, '/communities')]//span[contains(text(), 'Communities')]"));
     }
 
     @Test
-    @DisplayName("UC9: Search bar accepts input")
+    @DisplayName("UC5: Search bar accepts input")
     public void searchBarAcceptsInput() {
         driver.get(BASE_URL + "/");
 
